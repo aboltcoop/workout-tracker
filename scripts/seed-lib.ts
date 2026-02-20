@@ -1,7 +1,10 @@
 import path from "path";
 import fs from "fs";
-import { drizzle } from "drizzle-orm/better-sqlite3";
+import { drizzle, NodePgDatabase } from "drizzle-orm/node-postgres";
 import * as schema from "../lib/db/schema";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type AnyDb = NodePgDatabase<any>;
 import { eq } from "drizzle-orm";
 
 interface SheetData {
@@ -157,7 +160,7 @@ function detectFormat(tabData: SheetData): "new" | "old" {
   return "old";
 }
 
-export async function runSeed(db: ReturnType<typeof drizzle>): Promise<{ programs: number; exercises: number }> {
+export async function runSeed(db: AnyDb): Promise<{ programs: number; exercises: number }> {
   const dataDir = path.join(process.cwd(), "data");
   let totalPrograms = 0;
   let totalExercises = 0;
@@ -265,4 +268,3 @@ export async function runSeed(db: ReturnType<typeof drizzle>): Promise<{ program
   console.log("🎉 Seed complete!");
   return { programs: totalPrograms, exercises: totalExercises };
 }
-
