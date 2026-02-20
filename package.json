@@ -8,7 +8,9 @@
     "start": "next start -p 3002",
     "lint": "eslint",
     "seed": "npx tsx scripts/seed.ts",
-    "db:push": "drizzle-kit push"
+    "db:push": "drizzle-kit push",
+    "db:migrate": "drizzle-kit migrate",
+    "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
     "@types/pg": "^8.16.0",
